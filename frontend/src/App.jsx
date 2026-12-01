@@ -13,17 +13,23 @@ import ReviewPage from "./pages/ReviewPage";
 import SearchPage from "./pages/SearchPage";
 
 import { useAuth } from "./context/useAuth";
+import { STATIC_MODE } from "./services/archive";
 
 
 /*
  * Sends signed-out users to /login, remembering
  * where they were going so login can return them.
+ * The read-only archive is open to everyone.
  */
 function RequireAuth({ children }) {
 
     const { isAuthenticated } = useAuth();
 
     const location = useLocation();
+
+    if (STATIC_MODE) {
+        return children;
+    }
 
     if (!isAuthenticated) {
 
@@ -42,12 +48,17 @@ function RequireAuth({ children }) {
 
 /*
  * Keeps signed-in users off the login and register pages.
+ * The archive has no accounts, so these pages lead home.
  */
 function GuestOnly({ children }) {
 
     const { isAuthenticated } = useAuth();
 
     const location = useLocation();
+
+    if (STATIC_MODE) {
+        return <Navigate to="/" replace />;
+    }
 
     if (isAuthenticated) {
 
@@ -118,9 +129,13 @@ function App() {
             <Route
                 path="/review"
                 element={
-                    <RequireAuth>
-                        <ReviewPage />
-                    </RequireAuth>
+                    STATIC_MODE ? (
+                        <Navigate to="/" replace />
+                    ) : (
+                        <RequireAuth>
+                            <ReviewPage />
+                        </RequireAuth>
+                    )
                 }
             />
 

@@ -12,6 +12,7 @@ import {
     getEventClaims,
     analyzeEvent
 } from "../services/api";
+import { STATIC_MODE } from "../services/archive";
 
 import {
     verificationInfo,
@@ -468,7 +469,19 @@ function EventPage() {
                     </div>
 
 
-                    {!event.summary ? (
+                    {!event.summary && STATIC_MODE ? (
+
+                        <div className="analysis-empty">
+
+                            <p>
+                                No AI analysis was made for
+                                this story before X-NEWS was
+                                archived.
+                            </p>
+
+                        </div>
+
+                    ) : !event.summary ? (
 
                         <div className="analysis-empty">
 

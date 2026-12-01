@@ -21,6 +21,35 @@ Gemini-based analysis, and a React frontend.
 > configuration. V2 introduced semantic event matching, vector
 > retrieval, AI-assisted event intelligence and authentication.
 
+> **Archived on 1 December 2026**
+>
+> Collection has stopped and the backend is shut down. The deployed site
+> is a read-only archive. It serves a JSON snapshot of all 14,220 events
+> and 30,422 articles from `frontend/public/data/`, built with
+> `VITE_STATIC_MODE=true`. Search runs in the browser and matches words
+> only. Login, claim review and Gemini analysis are unavailable. See
+> [Archive mode](#archive-mode).
+
+------------------------------------------------------------------------
+
+## Archive mode
+
+- **Snapshot:** `frontend/scripts/export-snapshot.mjs` reads a running
+  backend with GET requests only. It writes `meta.json`, `events.json`,
+  `search-index.json` and one `events/<id>.json` per event. The
+  2026-12-01 snapshot came from a local backend running on a restored
+  `pg_dump` of production.
+- **Run it:** in `frontend/`, set `XNEWS_EXPORT_API`,
+  `XNEWS_EXPORT_TOKEN` (a JWT from that backend) and, optionally,
+  `XNEWS_EXPORT_MAX_ARTICLE_ID`. Then run
+  `node scripts/export-snapshot.mjs --dry-run` to see the sizes, and
+  run it again without `--dry-run` to write the files.
+- **Preview locally:** create `frontend/.env.archive.local` with
+  `VITE_STATIC_MODE=true`, then run `npx vite --mode archive`.
+- **Restore the live app:** reactivate the backend revision
+  (`az containerapp revision activate`). Then remove
+  `VITE_STATIC_MODE` from the Static Web Apps workflow.
+
 ------------------------------------------------------------------------
 
 ## Table of Contents
