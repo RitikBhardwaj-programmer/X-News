@@ -46,9 +46,22 @@ Gemini-based analysis, and a React frontend.
   run it again without `--dry-run` to write the files.
 - **Preview locally:** create `frontend/.env.archive.local` with
   `VITE_STATIC_MODE=true`, then run `npx vite --mode archive`.
-- **Restore the live app:** reactivate the backend revision
-  (`az containerapp revision activate`). Then remove
-  `VITE_STATIC_MODE` from the Static Web Apps workflow.
+- **What was shut down (2026-12-01):**
+  - The `xnews-backend` and `xnews-ai` revisions are deactivated.
+  - Both deploy workflows are disabled: `deploy-backend.yml` here and
+    `deploy.yml` in `xnews-semantic-experiment`.
+  - The container registry `xnewsbackendacr` is **deleted**, with all its images.
+  - Neon (production database) and the Confluent Cloud Kafka cluster are kept.
+- **Restore the live app:** the old revisions point at images that no
+  longer exist, so reactivating them does not work.
+  1. Create the registry again: `az acr create -n xnewsbackendacr -g xnews-rg --sku Basic`.
+     If that name is taken, update the registry name in both deploy workflows.
+  2. On the new registry, give `xnews-acr-identity` the `AcrPull` role.
+     This is the identity the Container Apps pull images with.
+     Give the GitHub deploy identity `xnews-github-deploy` the `AcrPush` role.
+  3. Re-enable the workflows (`gh workflow enable`) and run both deploys.
+     The AI service goes first.
+  4. Remove `VITE_STATIC_MODE` from the Static Web Apps workflow.
 
 ------------------------------------------------------------------------
 
