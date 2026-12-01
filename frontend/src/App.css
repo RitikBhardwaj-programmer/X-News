@@ -265,6 +265,21 @@ a:hover {
   gap: 15px;
 }
 
+.archive-banner {
+  margin: 0;
+
+  padding: 7px 28px;
+
+  background: var(--accent-soft);
+
+  border-top: 1px solid var(--accent-border);
+
+  color: var(--text-body);
+
+  font-size: 12px;
+  text-align: center;
+}
+
 .user-email {
   color: var(--text-muted);
   font-size: 12px;

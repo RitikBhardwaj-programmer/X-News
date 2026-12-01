@@ -9,6 +9,8 @@ import {
     getCurrentUser
 } from "../services/api";
 
+import { STATIC_MODE } from "../services/archive";
+
 import { AuthContext } from "./authContext";
 
 
@@ -20,14 +22,15 @@ export function AuthProvider({ children }) {
 
     const [user, setUser] = useState(null);
 
-    const [loading, setLoading] = useState(true);
+    // The archive has no accounts, so there is no session to restore.
+    const [loading, setLoading] = useState(!STATIC_MODE);
 
 
     useEffect(() => {
 
         async function restoreSession() {
 
-            if (!token) {
+            if (STATIC_MODE || !token) {
                 setLoading(false);
                 return;
             }

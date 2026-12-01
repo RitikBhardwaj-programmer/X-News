@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router";
 
 import Header from "../components/Header";
 import { searchArticles } from "../services/api";
+import { STATIC_MODE } from "../services/archive";
 import { formatRelativeTime } from "../utils/eventLabels";
 
 
@@ -103,8 +104,9 @@ function SearchPage() {
 
                     {response?.mode === "text" && (
                         <p className="search-note">
-                            Matching words only: meaning-based
-                            search is unavailable right now.
+                            {STATIC_MODE
+                                ? "Archive search: articles whose title, description or outlet contain every word."
+                                : "Matching words only: meaning-based search is unavailable right now."}
                         </p>
                     )}
 

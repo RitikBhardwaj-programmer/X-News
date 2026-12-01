@@ -4,6 +4,7 @@ import EventCard from "../components/EventCard";
 import Header from "../components/Header";
 
 import { getEvents } from "../services/api";
+import { STATIC_MODE } from "../services/archive";
 
 
 function HomePage() {
@@ -122,7 +123,7 @@ function HomePage() {
                                 <div>
 
                                     <span className="section-eyebrow">
-                                        LIVE FEED
+                                        {STATIC_MODE ? "ARCHIVE" : "LIVE FEED"}
                                     </span>
 
                                     <h2>
